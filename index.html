@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oteri · Web and mobile apps</title>
+<meta name="description" content="I design, build and look after web and mobile apps, working directly with clients from the first conversation to launch and support.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oteri">
+<meta property="og:title" content="Oteri · Web and mobile apps">
+<meta property="og:description" content="I design, build and look after web and mobile apps, from the first conversation to launch and support.">
+<meta property="og:url" content="https://oteri1337.github.io/portfolio/">
+<meta property="og:image" content="https://oteri1337.github.io/portfolio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oteri: web and mobile apps, idea to launch, with screenshots of the Statements and Typing apps.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233d5afe'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Pacifico&display=swap">
+<style>
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #16161a;
+  --ink-soft: #55574f;
+  --ghost: #8f8d85;
+  --rule: rgba(22,22,26,.1);
+  --accent: #3d5afe;
+  --accent-ink: #ffffff;
+  --warm: #e07a6b;
+  --green: #0e9f6e;
+  --shadow: 0 1px 2px rgba(22,22,26,.06), 0 8px 24px rgba(22,22,26,.06);
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --script: 'Pacifico', cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214;
+    --surface: #1c1c20;
+    --ink: #ecece8;
+    --ink-soft: #a9aca3;
+    --ghost: #6f726b;
+    --rule: rgba(236,236,232,.1);
+    --accent: #8fa2ff;
+    --accent-ink: #10121f;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 8px; z-index: 50; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- top bar ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.wordmark { font: 400 26px/1 var(--script); text-decoration: none; padding-top: 2px; }
+.nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; }
+.nav a { text-decoration: none; color: var(--ink-soft); }
+.nav a:hover { color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 18px; border-radius: 999px;
+  font: 600 14px/1 var(--sans); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.btn:hover { border-color: var(--ink-soft); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { transform: translateY(-1px); }
+.btn svg { width: 16px; height: 16px; }
+@media (max-width: 720px) { .nav { display: none; } .top .btn { margin-left: auto; } }
+
+/* ---------- profile ---------- */
+.profile { display: grid; grid-template-columns: 168px 1fr; gap: 48px; align-items: center; padding: 64px 0 36px; }
+.avatar {
+  width: 168px; height: 168px; border-radius: 50%; padding: 5px;
+  background: conic-gradient(from 210deg, var(--accent), var(--warm), #f5b041, var(--green), var(--accent));
+}
+.avatar span {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--surface); border: 5px solid var(--bg);
+  font: 400 64px/1 var(--script); padding-bottom: 10px;
+}
+.name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.name-row h1 { font: 600 28px/1.2 var(--sans); letter-spacing: -.02em; }
+.handle { font: 400 14px/1 var(--mono); color: var(--ghost); }
+.available { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono); color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); padding: 6px 10px; border-radius: 999px; }
+.available::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
+.stats { display: flex; gap: 36px; margin: 18px 0; list-style: none; }
+.stats b { display: block; font: 600 20px/1.2 var(--sans); }
+.stats span { font-size: 13px; color: var(--ink-soft); }
+.bio { max-width: 560px; color: var(--ink-soft); }
+.bio strong { color: var(--ink); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+@media (max-width: 720px) {
+  .profile { grid-template-columns: 1fr; gap: 24px; padding-top: 40px; text-align: left; }
+  .avatar { width: 112px; height: 112px; }
+  .avatar span { font-size: 44px; }
+  .stats { gap: 22px; }
+}
+
+
+
+/* ---------- shots grid ---------- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 56px 0 20px; }
+.section-head h2 { font: 600 24px/1.2 var(--sans); letter-spacing: -.01em; }
+.section-head p { color: var(--ink-soft); font-size: 14px; }
+.shots { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 26px; }
+@media (max-width: 900px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
+.shot-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; }
+.thumb {
+  position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
+  background: #141416; box-shadow: var(--shadow); transform: translateZ(0);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s ease; }
+.shot-open:hover .thumb img { transform: scale(1.035); }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(120% 90% at 30% 10%, color-mix(in srgb, var(--tile) 70%, white), var(--tile) 60%, color-mix(in srgb, var(--tile) 70%, black)); }
+.tile-icon svg { width: 92px; height: 92px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.25)); }
+.tile-name { font: 400 30px/1.3 var(--script); color: #fff; }
+.hover { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 16px;
+  background: linear-gradient(to top, rgba(0,0,0,.55), transparent 55%); opacity: 0; transition: opacity .25s ease; }
+.hover span { color: #fff; font: 600 14px/1 var(--sans); background: rgba(255,255,255,.18); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px; }
+.shot-open:hover .hover, .shot-open:focus-visible .hover { opacity: 1; }
+.shot-meta { display: flex; align-items: center; gap: 10px; padding: 12px 2px 0; }
+.mini svg { width: 24px; height: 24px; display: block; }
+.shot-title { font-weight: 600; font-size: 15px; }
+.chip { margin-left: auto; font: 500 11px/1 var(--mono); letter-spacing: .04em; color: var(--ink-soft); border: 1px solid var(--rule); padding: 5px 8px; border-radius: 999px; }
+
+/* ---------- services and process ---------- */
+.cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cards4 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; }
+.card .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; color: #fff; }
+.card .ico svg { width: 22px; height: 22px; }
+.card h3 { font: 600 17px/1.3 var(--sans); margin-bottom: 8px; }
+.card p { font-size: 14px; color: var(--ink-soft); }
+.steps { list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps .num::before { content: "0" counter(step); font: 500 13px/1 var(--mono); color: var(--accent); }
+.steps .num { display: block; margin-bottom: 14px; }
+
+/* ---------- call to action ---------- */
+.cta { margin: 72px 0 0; padding: 56px 40px; border-radius: 24px; text-align: center;
+  background: var(--ink); color: var(--bg); }
+.cta h2 { font: 400 44px/1.3 var(--script); margin-bottom: 10px; }
+.cta p { opacity: .75; max-width: 520px; margin: 0 auto 26px; }
+.cta .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); height: 46px; padding: 0 24px; font-size: 15px; }
+.cta .links { margin-top: 18px; font-size: 14px; opacity: .8; }
+.cta .links a { margin: 0 8px; }
+footer { padding: 36px 0 48px; font-size: 13px; color: var(--ghost); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* ---------- viewer ---------- */
+dialog { margin: auto; border: 0; padding: 0; width: min(980px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: auto; }
+dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
+.v-media { background: #141416; aspect-ratio: 16 / 10; }
+.v-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.v-media.tile { aspect-ratio: 16 / 7; }
+.v-body { display: grid; grid-template-columns: 1fr auto; gap: 18px 28px; padding: 26px 28px 28px; align-items: start; }
+.v-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.v-head svg { width: 36px; height: 36px; }
+.v-head h3 { font: 600 22px/1.2 var(--sans); }
+.v-desc { color: var(--ink-soft); max-width: 620px; }
+.v-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; list-style: none; }
+.v-tags li { font: 500 12px/1 var(--mono); padding: 7px 10px; border-radius: 999px; background: var(--bg); color: var(--ink-soft); }
+.v-actions { display: flex; flex-direction: column; gap: 10px; }
+.v-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(0,0,0,.5); color: #fff; font-size: 20px; line-height: 1; }
+@media (max-width: 640px) { .v-body { grid-template-columns: 1fr; } .v-actions { flex-direction: row; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#" aria-label="Oteri, home">Oteri</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="mailto:oteri1337@gmail.com?subject=Project%20enquiry">Start a project</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="profile" aria-labelledby="who">
+    <div class="avatar" aria-hidden="true"><span>O</span></div>
+    <div>
+      <div class="name-row">
+        <h1 id="who">Oteri Avwunudiogba</h1>
+        <span class="available">Taking on projects</span>
+      </div>
+      <p class="handle">@oteri1337 · Nigeria · works remotely</p>
+      <ul class="stats">
+        <li><b>Since 2019</b><span>building for clients</span></li>
+        <li><b>Web + mobile</b><span>React and React Native</span></li>
+        <li><b>One developer</b><span>idea to launch, no hand-offs</span></li>
+      </ul>
+      <p class="bio">I design, build and look after <strong>web and mobile apps</strong>. I work directly with you as your developer, from the first conversation to launch, hosting and support, so nothing gets lost between people.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:oteri1337@gmail.com?subject=Project%20enquiry">Start a project</a>
+        <a class="btn" href="https://www.linkedin.com/in/oteri1337/">LinkedIn</a>
+        <a class="btn" href="https://github.com/oteri1337">GitHub</a>
+        <a class="btn" href="https://oteri1337.github.io/engineering/">Engineering profile</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Work</h2>
+      <p>Statements and Typing are part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my privacy-first web apps. Tap a shot for details and a live link.</p>
+    </div>
+    <ul class="shots">
+      <li class="shot" data-cat="apps">
+        <button type="button" class="shot-open" data-key="statements" aria-label="Statements: view details">
+          <span class="thumb"><img src="assets/shots/statements.jpg" alt="Statements screenshot" width="1280" height="800" loading="lazy"><span class="hover"><span>View</span></span></span>
+        </button>
+        <div class="shot-meta">
+          <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b4bd1"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.75 12.25L16 6.5l10.25 5.75z"/><path d="M10 15.25v6.25M16 15.25v6.25M22 15.25v6.25M6.25 25h19.5"/></g></svg></span>
+          <span class="shot-title">Statements</span>
+          <span class="chip">App</span>
+        </div>
+      </li>
+      <li class="shot" data-cat="apps">
+        <button type="button" class="shot-open" data-key="typing" aria-label="Typing: view details">
+          <span class="thumb"><img src="assets/shots/typing.jpg" alt="Typing screenshot" width="1280" height="800" loading="lazy"><span class="hover"><span>View</span></span></span>
+        </button>
+        <div class="shot-meta">
+          <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0e9f6e"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="8.5" width="21" height="15" rx="3"/><path d="M10.5 13.5h.01M14.17 13.5h.01M17.83 13.5h.01M21.5 13.5h.01"/><path d="M12 18.5h8"/></g></svg></span>
+          <span class="shot-title">Typing</span>
+          <span class="chip">App</span>
+        </div>
+      </li>
+      <li class="shot" data-cat="writing">
+        <button type="button" class="shot-open" data-key="fupreblog" aria-label="Fupreblog: view details">
+          <span class="thumb"><img src="assets/shots/fupreblog.jpg" alt="Fupreblog screenshot" width="1280" height="800" loading="lazy"><span class="hover"><span>View</span></span></span>
+        </button>
+        <div class="shot-meta">
+          <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f57c00"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5h14v17H9z"/><path d="M12.5 12h7M12.5 16h7M12.5 20h4"/></g></svg></span>
+          <span class="shot-title">Fupreblog</span>
+          <span class="chip">Blog</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="section-head"><h2 id="services-title">What I build</h2></div>
+    <div class="cards4">
+      <article class="card">
+        <div class="ico" style="background:#3d5afe"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></g></svg></div>
+        <h3>Web applications</h3>
+        <p>Dashboards, portals, marketplaces and internal tools: React on the front, PHP or Node.js behind it, and a database designed around how you actually work.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#0e9f6e"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 17.5h2"/></g></svg></div>
+        <h3>Mobile apps</h3>
+        <p>React Native apps for Android and iOS that share one back end with your website, so your data stays in sync everywhere.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#e0245e"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></g></svg></div>
+        <h3>Real-time features</h3>
+        <p>Live dashboards, charts and notifications that update the moment something changes, built on WebSockets and Server-Sent Events.</p>
+      </article>
+      <article class="card">
+        <div class="ico" style="background:#f57c00"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></g></svg></div>
+        <h3>Hosting, security and care</h3>
+        <p>Secure servers, automated deployments and backups, monitoring and alerts, and someone on call when something goes wrong.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="section-head"><h2 id="process-title">How we'll work</h2></div>
+    <ol class="cards4 steps">
+      <li class="card"><span class="num"></span><h3>Talk</h3><p>We go through what you need, who will use it and what a good result looks like for your business.</p></li>
+      <li class="card"><span class="num"></span><h3>Design</h3><p>Screens and data come first, so you can see how the app will work before the real build starts.</p></li>
+      <li class="card"><span class="num"></span><h3>Build</h3><p>Web, mobile and back end built by the same person, so features land across all of them together.</p></li>
+      <li class="card"><span class="num"></span><h3>Launch and look after</h3><p>Deployment, backups, monitoring and fixes after launch. You keep the same developer who built it.</p></li>
+    </ol>
+  </section>
+
+  <section class="cta" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Have an app in mind?</h2>
+    <p>Tell me what you want to build. I'll reply with questions, a rough plan and how long it could take.</p>
+    <a class="btn" href="mailto:oteri1337@gmail.com?subject=Project%20enquiry">oteri1337@gmail.com</a>
+    <p class="links"><a href="https://www.linkedin.com/in/oteri1337/">LinkedIn</a> · <a href="https://github.com/oteri1337">GitHub</a> · <a href="https://oteri1337.github.io/engineering/">Engineering profile</a></p>
+  </section>
+
+  <footer>
+    <span>© 2026 Oteri Avwunudiogba</span>
+    <span>Hand-built with HTML, CSS and a little JavaScript · hosted on GitHub Pages</span>
+  </footer>
+</main>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <button type="button" class="v-close" aria-label="Close">×</button>
+  <div class="v-media" id="v-media"></div>
+  <div class="v-body">
+    <div>
+      <div class="v-head"><span id="v-icon"></span><h3 id="v-title"></h3><span class="chip" id="v-label"></span></div>
+      <p class="v-desc" id="v-desc"></p>
+      <ul class="v-tags" id="v-tags"></ul>
+    </div>
+    <div class="v-actions">
+      <a class="btn primary" id="v-link" href="#" target="_blank" rel="noopener">Open live ↗</a>
+      <a class="btn" href="mailto:oteri1337@gmail.com?subject=Project%20enquiry">Build something like this</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const WORK = {"statements": {"title": "Statements", "label": "App", "img": "assets/shots/statements.jpg", "url": "https://oteri1337.github.io/clarity/statements.html", "desc": "Drop in PDF bank statements from all your banks (seven Nigerian banks so far) and see where your money goes, searchable, tagged and charted. Overlapping statements are merged without duplicates, and nothing is uploaded: it all runs in your browser.", "tags": ["pdf.js", "IndexedDB", "Charts", "No backend"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#5b4bd1\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.75 12.25L16 6.5l10.25 5.75z\"/><path d=\"M10 15.25v6.25M16 15.25v6.25M22 15.25v6.25M6.25 25h19.5\"/><\/g><\/svg>", "tile": null}, "typing": {"title": "Typing", "label": "App", "img": "assets/shots/typing.jpg", "url": "https://oteri1337.github.io/clarity/typing.html", "desc": "A touch-typing trainer with live speed and accuracy, an on-screen keyboard that shows which finger to use, and your own practice text, including code.", "tags": ["JavaScript", "SVG keyboard", "No backend"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#0e9f6e\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5.5\" y=\"8.5\" width=\"21\" height=\"15\" rx=\"3\"/><path d=\"M10.5 13.5h.01M14.17 13.5h.01M17.83 13.5h.01M21.5 13.5h.01\"/><path d=\"M12 18.5h8\"/><\/g><\/svg>", "tile": null}, "fupreblog": {"title": "Fupreblog", "label": "Blog", "img": "assets/shots/fupreblog.jpg", "url": "https://fupreblog.blogspot.com/", "desc": "A blog for students of the Federal University of Petroleum Resources, written by students: admissions guides, syllabuses, GPA guides and campus news. I founded and ran it through my four years at university.", "tags": ["Blogger", "SEO", "AdSense"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#f57c00\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7.5h14v17H9z\"/><path d=\"M12.5 12h7M12.5 16h7M12.5 20h4\"/><\/g><\/svg>", "tile": null}};
+
+// Viewer: a larger look at one piece of work, with a live link.
+const dlg = document.getElementById('viewer');
+const $ = (id) => document.getElementById(id);
+let opener = null;
+document.querySelectorAll('.shot-open').forEach((btn) => btn.addEventListener('click', () => {
+  const w = WORK[btn.dataset.key];
+  opener = btn;
+  const media = $('v-media');
+  media.className = 'v-media' + (w.img ? '' : ' tile');
+  media.style.cssText = w.img ? '' : `--tile:${w.tile};display:grid;place-items:center`;
+  media.innerHTML = w.img
+    ? `<img src="${w.img}" alt="${w.title} screenshot" width="1280" height="800">`
+    : `<span class="tile-icon">${w.icon}</span>`;
+  $('v-icon').innerHTML = w.icon;
+  $('v-title').textContent = w.title;
+  $('v-label').textContent = w.label;
+  $('v-desc').textContent = w.desc;
+  $('v-tags').innerHTML = w.tags.map((t) => `<li>${t}</li>`).join('');
+  $('v-link').href = w.url;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else window.open(w.url, '_blank', 'noopener');
+}));
+dlg.querySelector('.v-close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+</script>
+</body>
+</html>

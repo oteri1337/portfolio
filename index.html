@@ -71,9 +71,6 @@ img { display: block; max-width: 100%; }
 }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
 .wordmark { font: 400 26px/1 var(--script); text-decoration: none; padding-top: 2px; }
-.nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; }
-.nav a { text-decoration: none; color: var(--ink-soft); }
-.nav a:hover { color: var(--ink); }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 40px; padding: 0 18px; border-radius: 999px;
@@ -85,7 +82,6 @@ img { display: block; max-width: 100%; }
 .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn.primary:hover { transform: translateY(-1px); }
 .btn svg { width: 16px; height: 16px; }
-@media (max-width: 720px) { .nav { display: none; } .top .btn { margin-left: auto; } }
 
 /* ---------- profile ---------- */
 .profile { display: grid; grid-template-columns: 168px 1fr; gap: 48px; align-items: center; padding: 64px 0 36px; }
@@ -100,20 +96,13 @@ img { display: block; max-width: 100%; }
 }
 .name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .name-row h1 { font: 600 28px/1.2 var(--sans); letter-spacing: -.02em; }
-.handle { font: 400 14px/1 var(--mono); color: var(--ghost); }
-.available { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono); color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); padding: 6px 10px; border-radius: 999px; }
-.available::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
-.stats { display: flex; gap: 36px; margin: 18px 0; list-style: none; }
-.stats b { display: block; font: 600 20px/1.2 var(--sans); }
-.stats span { font-size: 13px; color: var(--ink-soft); }
-.bio { max-width: 560px; color: var(--ink-soft); }
+.bio { max-width: 560px; color: var(--ink-soft); margin-top: 12px; }
 .bio strong { color: var(--ink); font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 @media (max-width: 720px) {
   .profile { grid-template-columns: 1fr; gap: 24px; padding-top: 40px; text-align: left; }
   .avatar { width: 112px; height: 112px; }
   .avatar span { font-size: 44px; }
-  .stats { gap: 22px; }
 }
 
 
@@ -180,10 +169,6 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
 <header class="top">
   <div class="wrap">
     <a class="wordmark" href="#" aria-label="Oteri, home">Oteri</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#work">Work</a>
-    </nav>
-    <a class="btn primary" href="mailto:oteri1337@gmail.com?subject=Project%20enquiry">Start a project</a>
   </div>
 </header>
 
@@ -194,14 +179,7 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
     <div>
       <div class="name-row">
         <h1 id="who">Oteri</h1>
-        <span class="available">Taking on projects</span>
       </div>
-      <p class="handle"><a href="https://www.instagram.com/oteri1337/">@oteri1337</a> · Nigeria · works remotely</p>
-      <ul class="stats">
-        <li><b>Since 2019</b><span>building for clients</span></li>
-        <li><b>Web + mobile</b><span>React and React Native</span></li>
-        <li><b>One developer</b><span>idea to launch, no hand-offs</span></li>
-      </ul>
       <p class="bio">I design, build and look after <strong>web and mobile apps</strong>. I work directly with you as your developer, from the first conversation to launch, hosting and support, so nothing gets lost between people.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:oteri1337@gmail.com?subject=Project%20enquiry">Start a project</a>

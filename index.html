@@ -128,7 +128,8 @@ main.wrap { padding-bottom: 72px; }
 .mini svg, .mini img { width: 24px; height: 24px; display: block; }
 .mini img { border-radius: 6px; }
 .shot-title { font-weight: 600; font-size: 15px; }
-.chip { margin-left: auto; font: 500 11px/1 var(--mono); letter-spacing: .04em; color: var(--ink-soft); border: 1px solid var(--rule); padding: 5px 8px; border-radius: 999px; }
+.plats { margin-left: auto; display: inline-flex; align-items: center; gap: 9px; color: var(--ink-soft); }
+.plats svg { width: 16px; height: 16px; display: block; }
 
 
 /* ---------- swipe deck ---------- */
@@ -171,6 +172,7 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="p-android" viewBox="0 0 24 24"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol><symbol id="p-ios" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol><symbol id="p-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></g></symbol></svg>
 
 <main class="wrap">
 
@@ -200,37 +202,37 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
         <div class="shot-meta">
           <span class="mini"><img src="assets/logos/ehub.png" alt="" width="128" height="128"></span>
           <span class="shot-title">Ehub</span>
-          <span class="chip">Mobile app</span>
+          <span class="plats"><svg role="img" aria-label="Android"><title>Android</title><use href="#p-android"/></svg><svg role="img" aria-label="iOS"><title>iOS</title><use href="#p-ios"/></svg><svg role="img" aria-label="Web"><title>Web</title><use href="#p-web"/></svg></span>
         </div>
       </li>
       <li class="shot" data-cat="apps">
         <button type="button" class="shot-open" data-key="traderfx" aria-label="TraderFX: view details">
-          <span class="thumb tile" style="--tile:#1c1c21"><span class="tile-icon"><img src="assets/logos/traderfx.png" alt="" width="128" height="128"></span><span class="tile-name">TraderFX</span><span class="hover"><span>View</span></span></span>
+          <span class="thumb phones" style="--tile:#1c1c21"><img src="assets/shots/traderfx/1-home.jpg" alt="" width="750" height="1622" loading="lazy"><img src="assets/shots/traderfx/3-wallet.jpg" alt="TraderFX screenshots" width="750" height="1622" loading="lazy"><img src="assets/shots/traderfx/5-receive.jpg" alt="" width="750" height="1622" loading="lazy"><span class="hover"><span>View</span></span></span>
         </button>
         <div class="shot-meta">
           <span class="mini"><img src="assets/logos/traderfx.png" alt="" width="128" height="128"></span>
           <span class="shot-title">TraderFX</span>
-          <span class="chip">Web app</span>
+          <span class="plats"><svg role="img" aria-label="Web"><title>Web</title><use href="#p-web"/></svg></span>
         </div>
       </li>
       <li class="shot" data-cat="apps">
         <button type="button" class="shot-open" data-key="washer" aria-label="Washer: view details">
-          <span class="thumb tile" style="--tile:#2496ED"><span class="tile-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2496ED"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><rect x="7.5" y="5.5" width="17" height="21" rx="3"/><circle cx="16" cy="17" r="5"/><path d="M11 9.5h.01M14 9.5h4"/><path d="M13 17.5c1 .9 2 .9 3 0s2-.9 3 0"/></g></svg></span><span class="tile-name">Washer</span><span class="hover"><span>View</span></span></span>
+          <span class="thumb phones" style="--tile:#2496ED"><img src="assets/shots/washer/1-home.jpg" alt="" width="750" height="1622" loading="lazy"><img src="assets/shots/washer/3-customer.jpg" alt="Washer screenshots" width="750" height="1622" loading="lazy"><img src="assets/shots/washer/5-washer.jpg" alt="" width="750" height="1622" loading="lazy"><span class="hover"><span>View</span></span></span>
         </button>
         <div class="shot-meta">
           <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2496ED"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><rect x="7.5" y="5.5" width="17" height="21" rx="3"/><circle cx="16" cy="17" r="5"/><path d="M11 9.5h.01M14 9.5h4"/><path d="M13 17.5c1 .9 2 .9 3 0s2-.9 3 0"/></g></svg></span>
           <span class="shot-title">Washer</span>
-          <span class="chip">Web app</span>
+          <span class="plats"><svg role="img" aria-label="Web"><title>Web</title><use href="#p-web"/></svg></span>
         </div>
       </li>
       <li class="shot" data-cat="writing">
         <button type="button" class="shot-open" data-key="fupreblog" aria-label="Fupreblog: view details">
-          <span class="thumb"><img src="assets/shots/fupreblog.jpg" alt="Fupreblog screenshot" width="1280" height="800" loading="lazy"><span class="hover"><span>View</span></span></span>
+          <span class="thumb phones" style="--tile:#f57c00"><img src="assets/shots/fupreblog/1-home.jpg" alt="" width="750" height="1622" loading="lazy"><img src="assets/shots/fupreblog/3-gpa.jpg" alt="Fupreblog screenshots" width="750" height="1622" loading="lazy"><img src="assets/shots/fupreblog/4-freshers.jpg" alt="" width="750" height="1622" loading="lazy"><span class="hover"><span>View</span></span></span>
         </button>
         <div class="shot-meta">
           <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f57c00"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5h14v17H9z"/><path d="M12.5 12h7M12.5 16h7M12.5 20h4"/></g></svg></span>
           <span class="shot-title">Fupreblog</span>
-          <span class="chip">Blog</span>
+          <span class="plats"><svg role="img" aria-label="Web"><title>Web</title><use href="#p-web"/></svg></span>
         </div>
       </li>
     </ul>
@@ -243,7 +245,7 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
   <div class="v-media" id="v-media"></div>
   <div class="v-body">
     <div>
-      <div class="v-head"><span id="v-icon"></span><h3 id="v-title"></h3><span class="chip" id="v-label"></span></div>
+      <div class="v-head"><span id="v-icon"></span><h3 id="v-title"></h3><span id="v-plats"></span></div>
       <p class="v-desc" id="v-desc"></p>
       <ul class="v-tags" id="v-tags"></ul>
     </div>
@@ -255,7 +257,7 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
 </dialog>
 
 <script>
-const WORK = {"ehub": {"title": "Ehub", "label": "Mobile app", "img": null, "url": null, "shots": [["assets/shots/ehub/1-onboarding.jpg", "Ehub app screenshot. Welcome screens"], ["assets/shots/ehub/2-home.jpg", "Ehub app screenshot. Home: the news feed"], ["assets/shots/ehub/3-community.jpg", "Ehub app screenshot. Community: students and their departments"], ["assets/shots/ehub/4-messages.jpg", "Ehub app screenshot. Messages: one-to-one chat"], ["assets/shots/ehub/5-library.jpg", "Ehub app screenshot. Library: books by cover"], ["assets/shots/ehub/6-book.jpg", "Ehub app screenshot. A book, ready to read or download for offline reading"]], "desc": "A library and community app for university students on Android, iOS and the web, published on Google Play and the App Store. Students download e-books and course PDFs to read offline, follow campus news, join discussion forums and message each other, while an admin panel lets the team upload books, post events and send push notifications.", "tags": ["React Native", "Expo", "Offline reading", "Push notifications"], "icon": "<img src=\"assets/logos/ehub.png\" alt=\"\" width=\"128\" height=\"128\">", "tile": "#1f6fe5"}, "traderfx": {"title": "TraderFX", "label": "Web app", "img": null, "url": null, "desc": "A crypto exchange where customers bought and sold Bitcoin, Ethereum and USDT for naira, built for TraderFX Limited. Every customer got their own Bitcoin, Ethereum and USDT wallets to receive, send and swap crypto alongside a naira wallet, with card payments verified before an order goes through.", "tags": ["Node.js", "React", "Crypto wallets", "Card payments"], "icon": "<img src=\"assets/logos/traderfx.png\" alt=\"\" width=\"128\" height=\"128\">", "tile": "#1c1c21"}, "washer": {"title": "Washer", "label": "Web app", "img": null, "url": null, "desc": "A laundry app connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery. Customers pay online and the money is held until they confirm the job is done, with dashboards for customers, providers and admins.", "tags": ["PHP", "React", "Online payments", "Escrow"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#2496ED\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.3\" stroke-linecap=\"round\"><rect x=\"7.5\" y=\"5.5\" width=\"17\" height=\"21\" rx=\"3\"/><circle cx=\"16\" cy=\"17\" r=\"5\"/><path d=\"M11 9.5h.01M14 9.5h4\"/><path d=\"M13 17.5c1 .9 2 .9 3 0s2-.9 3 0\"/></g></svg>", "tile": "#2496ED"}, "fupreblog": {"title": "Fupreblog", "label": "Blog", "img": "assets/shots/fupreblog.jpg", "url": "https://fupreblog.blogspot.com/", "desc": "A blog for students of the Federal University of Petroleum Resources, written by students: admissions guides, syllabuses, GPA guides and campus news. I founded and ran it through my four years at university.", "tags": ["Blogger", "SEO", "AdSense"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#f57c00\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7.5h14v17H9z\"/><path d=\"M12.5 12h7M12.5 16h7M12.5 20h4\"/></g></svg>", "tile": null}};
+const WORK = {"ehub": {"title": "Ehub", "img": null, "url": null, "shots": [["assets/shots/ehub/1-onboarding.jpg", "Ehub app screenshot. Welcome screens"], ["assets/shots/ehub/2-home.jpg", "Ehub app screenshot. Home: the news feed"], ["assets/shots/ehub/3-community.jpg", "Ehub app screenshot. Community: students and their departments"], ["assets/shots/ehub/4-messages.jpg", "Ehub app screenshot. Messages: one-to-one chat"], ["assets/shots/ehub/5-library.jpg", "Ehub app screenshot. Library: books by cover"], ["assets/shots/ehub/6-book.jpg", "Ehub app screenshot. A book, ready to read or download for offline reading"]], "desc": "A library and community app for university students on Android, iOS and the web, published on Google Play and the App Store. Students download e-books and course PDFs to read offline, follow campus news, join discussion forums and message each other, while an admin panel lets the team upload books, post events and send push notifications.", "tags": ["React Native", "Expo", "Offline reading", "Push notifications"], "icon": "<img src=\"assets/logos/ehub.png\" alt=\"\" width=\"128\" height=\"128\">", "tile": "#1f6fe5", "platforms": ["android", "ios", "web"]}, "traderfx": {"title": "TraderFX", "img": null, "url": null, "shots": [["assets/shots/traderfx/1-home.jpg", "TraderFX app screenshot. Home: sell your coins for naira"], ["assets/shots/traderfx/2-buy.jpg", "TraderFX app screenshot. Buy crypto at the day’s rates"], ["assets/shots/traderfx/3-wallet.jpg", "TraderFX app screenshot. Wallet: naira and crypto balances"], ["assets/shots/traderfx/4-addresses.jpg", "TraderFX app screenshot. Labelled Bitcoin receiving addresses"], ["assets/shots/traderfx/5-receive.jpg", "TraderFX app screenshot. Receive: address and QR code"], ["assets/shots/traderfx/6-send.jpg", "TraderFX app screenshot. Send Bitcoin, confirmed with your password"]], "desc": "A crypto exchange where customers bought and sold Bitcoin, Ethereum and USDT for naira, built for TraderFX Limited. Every customer got their own Bitcoin, Ethereum and USDT wallets to receive, send and swap crypto alongside a naira wallet, with card payments verified before an order goes through.", "tags": ["Node.js", "React", "Crypto wallets", "Card payments"], "icon": "<img src=\"assets/logos/traderfx.png\" alt=\"\" width=\"128\" height=\"128\">", "tile": "#1c1c21", "platforms": ["web"]}, "washer": {"title": "Washer", "img": null, "url": null, "shots": [["assets/shots/washer/1-home.jpg", "Washer app screenshot. Home: book a hand wash"], ["assets/shots/washer/2-pricing.jpg", "Washer app screenshot. Pricing per piece or by weight"], ["assets/shots/washer/3-customer.jpg", "Washer app screenshot. Customer home: bookings and rewards"], ["assets/shots/washer/4-booking.jpg", "Washer app screenshot. Booking a pickup, priced as you add items"], ["assets/shots/washer/5-washer.jpg", "Washer app screenshot. A Washer’s home: availability and balances"], ["assets/shots/washer/6-reports.jpg", "Washer app screenshot. Admin reports: payments, commission and money held"]], "desc": "A laundry app connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery. Customers pay online and the money is held until they confirm the job is done, with dashboards for customers, providers and admins.", "tags": ["PHP", "React", "Online payments", "Escrow"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#2496ED\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.3\" stroke-linecap=\"round\"><rect x=\"7.5\" y=\"5.5\" width=\"17\" height=\"21\" rx=\"3\"/><circle cx=\"16\" cy=\"17\" r=\"5\"/><path d=\"M11 9.5h.01M14 9.5h4\"/><path d=\"M13 17.5c1 .9 2 .9 3 0s2-.9 3 0\"/></g></svg>", "tile": "#2496ED", "platforms": ["web"]}, "fupreblog": {"title": "Fupreblog", "img": null, "url": "https://fupreblog.blogspot.com/", "shots": [["assets/shots/fupreblog/1-home.jpg", "Fupreblog blog screenshot. Home: the latest posts"], ["assets/shots/fupreblog/2-posts.jpg", "Fupreblog blog screenshot. More posts"], ["assets/shots/fupreblog/3-gpa.jpg", "Fupreblog blog screenshot. How to calculate your GPA"], ["assets/shots/fupreblog/4-freshers.jpg", "Fupreblog blog screenshot. 14 things every fresher should know"], ["assets/shots/fupreblog/5-accommodation.jpg", "Fupreblog blog screenshot. Finding accommodation off campus"], ["assets/shots/fupreblog/6-syllabus.jpg", "Fupreblog blog screenshot. The syllabus for every course"]], "desc": "A blog for students of the Federal University of Petroleum Resources, written by students: admissions guides, syllabuses, GPA guides and campus news. I founded and ran it through my four years at university.", "tags": ["Blogger", "SEO", "AdSense"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#f57c00\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7.5h14v17H9z\"/><path d=\"M12.5 12h7M12.5 16h7M12.5 20h4\"/></g></svg>", "tile": "#f57c00", "platforms": ["web"]}};
 
 // Swipe deck: screenshots stacked like cards. Drag the top card left or right
 // and it flies off to show the next one; the deck loops. Tapping the right half
@@ -376,6 +378,8 @@ function makeDeck(deck, cards, onChange) {
   };
 }
 
+const PLATFORM_NAMES = { android: 'Android', ios: 'iOS', web: 'Web' };
+const plats = (list) => '<span class="plats">' + list.map((x) => `<svg role="img" aria-label="${PLATFORM_NAMES[x]}"><title>${PLATFORM_NAMES[x]}</title><use href="#p-${x}"/></svg>`).join('') + '</span>';
 // Viewer: a larger look at one piece of work, with a live link.
 const dlg = document.getElementById('viewer');
 const $ = (id) => document.getElementById(id);
@@ -411,7 +415,7 @@ document.querySelectorAll('.shot-open').forEach((btn) => btn.addEventListener('c
   }
   $('v-icon').innerHTML = w.icon;
   $('v-title').textContent = w.title;
-  $('v-label').textContent = w.label;
+  $('v-plats').innerHTML = plats(w.platforms);
   $('v-desc').textContent = w.desc;
   $('v-tags').innerHTML = w.tags.map((t) => `<li>${t}</li>`).join('');
   $('v-link').style.display = w.url ? '' : 'none';

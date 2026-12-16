@@ -1,10 +1,12 @@
 # Oteri · Web and mobile apps
 
-My client portfolio: what I build, how I work, and live examples.
+My client portfolio: apps I've built.
 
 Live at **https://oteri1337.github.io/portfolio/**
 
-- [Statements](https://oteri1337.github.io/clarity/statements.html) and [Typing](https://oteri1337.github.io/clarity/typing.html), two apps from [Clarity](https://oteri1337.github.io/clarity/)
+- Ehub, a library and community app for university students on Android, iOS and the web
+- TraderFX, a crypto exchange with its own wallets, built for TraderFX Limited
+- Washer, a laundry app with escrowed payments
 - [Fupreblog](https://fupreblog.blogspot.com/), the student blog I founded and ran at university
 
 Hand-written HTML and CSS with a little JavaScript. No build step: GitHub Actions publishes the repository to GitHub Pages on every push to `main`.

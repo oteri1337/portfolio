@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://oteri1337.github.io/portfolio/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Oteri: web and mobile apps, idea to launch, with screenshots of the Statements and Typing apps.">
+<meta property="og:image:alt" content="Oteri: web and mobile apps, idea to launch, with screenshots of the Ehub mobile app.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233d5afe'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3.5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,30 +134,20 @@ img { display: block; max-width: 100%; }
 .shot-open:hover .thumb img { transform: scale(1.035); }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   background: radial-gradient(120% 90% at 30% 10%, color-mix(in srgb, var(--tile) 70%, white), var(--tile) 60%, color-mix(in srgb, var(--tile) 70%, black)); }
-.tile-icon svg { width: 92px; height: 92px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.25)); }
+.tile-icon svg, .thumb .tile-icon img, .v-media .tile-icon img { width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,.25)); }
+.thumb.phones { display: flex; align-items: center; justify-content: center; gap: 4%; padding: 0 7%;
+  background: radial-gradient(120% 90% at 30% 10%, color-mix(in srgb, var(--tile) 70%, white), var(--tile) 60%, color-mix(in srgb, var(--tile) 70%, black)); }
+.thumb.phones img { width: 27%; height: auto; aspect-ratio: 750 / 1622; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
 .tile-name { font: 400 30px/1.3 var(--script); color: #fff; }
 .hover { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 16px;
   background: linear-gradient(to top, rgba(0,0,0,.55), transparent 55%); opacity: 0; transition: opacity .25s ease; }
 .hover span { color: #fff; font: 600 14px/1 var(--sans); background: rgba(255,255,255,.18); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px; }
 .shot-open:hover .hover, .shot-open:focus-visible .hover { opacity: 1; }
 .shot-meta { display: flex; align-items: center; gap: 10px; padding: 12px 2px 0; }
-.mini svg { width: 24px; height: 24px; display: block; }
+.mini svg, .mini img { width: 24px; height: 24px; display: block; }
+.mini img { border-radius: 6px; }
 .shot-title { font-weight: 600; font-size: 15px; }
 .chip { margin-left: auto; font: 500 11px/1 var(--mono); letter-spacing: .04em; color: var(--ink-soft); border: 1px solid var(--rule); padding: 5px 8px; border-radius: 999px; }
-
-/* ---------- services and process ---------- */
-.cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-@media (max-width: 900px) { .cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .cards4 { grid-template-columns: 1fr; } }
-.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; }
-.card .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; color: #fff; }
-.card .ico svg { width: 22px; height: 22px; }
-.card h3 { font: 600 17px/1.3 var(--sans); margin-bottom: 8px; }
-.card p { font-size: 14px; color: var(--ink-soft); }
-.steps { list-style: none; counter-reset: step; }
-.steps li { counter-increment: step; }
-.steps .num::before { content: "0" counter(step); font: 500 13px/1 var(--mono); color: var(--accent); }
-.steps .num { display: block; margin-bottom: 14px; }
 
 /* ---------- call to action ---------- */
 .cta { margin: 72px 0 0; padding: 56px 40px; border-radius: 24px; text-align: center;
@@ -176,9 +166,12 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
 .v-media { background: #141416; aspect-ratio: 16 / 10; }
 .v-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .v-media.tile { aspect-ratio: 16 / 7; }
+.v-media.phones { aspect-ratio: auto; display: flex; gap: 14px; overflow-x: auto; padding: 22px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.v-media.phones img { flex: none; width: auto; height: min(62dvh, 560px); aspect-ratio: 750 / 1622; border-radius: 14px; object-fit: contain; scroll-snap-align: start; }
 .v-body { display: grid; grid-template-columns: 1fr auto; gap: 18px 28px; padding: 26px 28px 28px; align-items: start; }
 .v-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-.v-head svg { width: 36px; height: 36px; }
+.v-head svg, .v-head img { width: 36px; height: 36px; display: block; }
+.v-head img { border-radius: 8px; }
 .v-head h3 { font: 600 22px/1.2 var(--sans); }
 .v-desc { color: var(--ink-soft); max-width: 620px; }
 .v-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; list-style: none; }
@@ -197,8 +190,6 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
     <a class="wordmark" href="#" aria-label="Oteri, home">Oteri</a>
     <nav class="nav" aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn primary" href="mailto:oteri1337@gmail.com?subject=Project%20enquiry">Start a project</a>
@@ -232,27 +223,37 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
   <section id="work" aria-labelledby="work-title">
     <div class="section-head">
       <h2 id="work-title">Work</h2>
-      <p>Statements and Typing are part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my privacy-first web apps. Tap a shot for details and a live link.</p>
+      <p>A few of the apps I&rsquo;ve built. Tap one for details.</p>
     </div>
     <ul class="shots">
       <li class="shot" data-cat="apps">
-        <button type="button" class="shot-open" data-key="statements" aria-label="Statements: view details">
-          <span class="thumb"><img src="assets/shots/statements.jpg" alt="Statements screenshot" width="1280" height="800" loading="lazy"><span class="hover"><span>View</span></span></span>
+        <button type="button" class="shot-open" data-key="ehub" aria-label="Ehub: view details">
+          <span class="thumb phones" style="--tile:#1f6fe5"><img src="assets/shots/ehub/2-home.jpg" alt="" width="750" height="1622" loading="lazy"><img src="assets/shots/ehub/5-library.jpg" alt="Ehub screenshots" width="750" height="1622" loading="lazy"><img src="assets/shots/ehub/4-messages.jpg" alt="" width="750" height="1622" loading="lazy"><span class="hover"><span>View</span></span></span>
         </button>
         <div class="shot-meta">
-          <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b4bd1"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.75 12.25L16 6.5l10.25 5.75z"/><path d="M10 15.25v6.25M16 15.25v6.25M22 15.25v6.25M6.25 25h19.5"/></g></svg></span>
-          <span class="shot-title">Statements</span>
-          <span class="chip">App</span>
+          <span class="mini"><img src="assets/logos/ehub.png" alt="" width="128" height="128"></span>
+          <span class="shot-title">Ehub</span>
+          <span class="chip">Mobile app</span>
         </div>
       </li>
       <li class="shot" data-cat="apps">
-        <button type="button" class="shot-open" data-key="typing" aria-label="Typing: view details">
-          <span class="thumb"><img src="assets/shots/typing.jpg" alt="Typing screenshot" width="1280" height="800" loading="lazy"><span class="hover"><span>View</span></span></span>
+        <button type="button" class="shot-open" data-key="traderfx" aria-label="TraderFX: view details">
+          <span class="thumb tile" style="--tile:#1c1c21"><span class="tile-icon"><img src="assets/logos/traderfx.png" alt="" width="128" height="128"></span><span class="tile-name">TraderFX</span><span class="hover"><span>View</span></span></span>
         </button>
         <div class="shot-meta">
-          <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0e9f6e"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="8.5" width="21" height="15" rx="3"/><path d="M10.5 13.5h.01M14.17 13.5h.01M17.83 13.5h.01M21.5 13.5h.01"/><path d="M12 18.5h8"/></g></svg></span>
-          <span class="shot-title">Typing</span>
-          <span class="chip">App</span>
+          <span class="mini"><img src="assets/logos/traderfx.png" alt="" width="128" height="128"></span>
+          <span class="shot-title">TraderFX</span>
+          <span class="chip">Web app</span>
+        </div>
+      </li>
+      <li class="shot" data-cat="apps">
+        <button type="button" class="shot-open" data-key="washer" aria-label="Washer: view details">
+          <span class="thumb tile" style="--tile:#2496ED"><span class="tile-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2496ED"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><rect x="7.5" y="5.5" width="17" height="21" rx="3"/><circle cx="16" cy="17" r="5"/><path d="M11 9.5h.01M14 9.5h4"/><path d="M13 17.5c1 .9 2 .9 3 0s2-.9 3 0"/></g></svg></span><span class="tile-name">Washer</span><span class="hover"><span>View</span></span></span>
+        </button>
+        <div class="shot-meta">
+          <span class="mini"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2496ED"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><rect x="7.5" y="5.5" width="17" height="21" rx="3"/><circle cx="16" cy="17" r="5"/><path d="M11 9.5h.01M14 9.5h4"/><path d="M13 17.5c1 .9 2 .9 3 0s2-.9 3 0"/></g></svg></span>
+          <span class="shot-title">Washer</span>
+          <span class="chip">Web app</span>
         </div>
       </li>
       <li class="shot" data-cat="writing">
@@ -266,42 +267,6 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
         </div>
       </li>
     </ul>
-  </section>
-
-  <section id="services" aria-labelledby="services-title">
-    <div class="section-head"><h2 id="services-title">What I build</h2></div>
-    <div class="cards4">
-      <article class="card">
-        <div class="ico" style="background:#3d5afe"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></g></svg></div>
-        <h3>Web applications</h3>
-        <p>Dashboards, portals, marketplaces and internal tools: React on the front, PHP or Node.js behind it, and a database designed around how you actually work.</p>
-      </article>
-      <article class="card">
-        <div class="ico" style="background:#0e9f6e"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 17.5h2"/></g></svg></div>
-        <h3>Mobile apps</h3>
-        <p>React Native apps for Android and iOS that share one back end with your website, so your data stays in sync everywhere.</p>
-      </article>
-      <article class="card">
-        <div class="ico" style="background:#e0245e"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></g></svg></div>
-        <h3>Real-time features</h3>
-        <p>Live dashboards, charts and notifications that update the moment something changes, built on WebSockets and Server-Sent Events.</p>
-      </article>
-      <article class="card">
-        <div class="ico" style="background:#f57c00"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></g></svg></div>
-        <h3>Hosting, security and care</h3>
-        <p>Secure servers, automated deployments and backups, monitoring and alerts, and someone on call when something goes wrong.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="process" aria-labelledby="process-title">
-    <div class="section-head"><h2 id="process-title">How we'll work</h2></div>
-    <ol class="cards4 steps">
-      <li class="card"><span class="num"></span><h3>Talk</h3><p>We go through what you need, who will use it and what a good result looks like for your business.</p></li>
-      <li class="card"><span class="num"></span><h3>Design</h3><p>Screens and data come first, so you can see how the app will work before the real build starts.</p></li>
-      <li class="card"><span class="num"></span><h3>Build</h3><p>Web, mobile and back end built by the same person, so features land across all of them together.</p></li>
-      <li class="card"><span class="num"></span><h3>Launch and look after</h3><p>Deployment, backups, monitoring and fixes after launch. You keep the same developer who built it.</p></li>
-    </ol>
   </section>
 
   <section class="cta" id="contact" aria-labelledby="contact-title">
@@ -334,7 +299,7 @@ dialog::backdrop { background: rgba(10,10,12,.62); backdrop-filter: blur(4px); }
 </dialog>
 
 <script>
-const WORK = {"statements": {"title": "Statements", "label": "App", "img": "assets/shots/statements.jpg", "url": "https://oteri1337.github.io/clarity/statements.html", "desc": "Drop in PDF bank statements from all your banks (seven Nigerian banks so far) and see where your money goes, searchable, tagged and charted. Overlapping statements are merged without duplicates, and nothing is uploaded: it all runs in your browser.", "tags": ["pdf.js", "IndexedDB", "Charts", "No backend"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#5b4bd1\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.75 12.25L16 6.5l10.25 5.75z\"/><path d=\"M10 15.25v6.25M16 15.25v6.25M22 15.25v6.25M6.25 25h19.5\"/><\/g><\/svg>", "tile": null}, "typing": {"title": "Typing", "label": "App", "img": "assets/shots/typing.jpg", "url": "https://oteri1337.github.io/clarity/typing.html", "desc": "A touch-typing trainer with live speed and accuracy, an on-screen keyboard that shows which finger to use, and your own practice text, including code.", "tags": ["JavaScript", "SVG keyboard", "No backend"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#0e9f6e\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5.5\" y=\"8.5\" width=\"21\" height=\"15\" rx=\"3\"/><path d=\"M10.5 13.5h.01M14.17 13.5h.01M17.83 13.5h.01M21.5 13.5h.01\"/><path d=\"M12 18.5h8\"/><\/g><\/svg>", "tile": null}, "fupreblog": {"title": "Fupreblog", "label": "Blog", "img": "assets/shots/fupreblog.jpg", "url": "https://fupreblog.blogspot.com/", "desc": "A blog for students of the Federal University of Petroleum Resources, written by students: admissions guides, syllabuses, GPA guides and campus news. I founded and ran it through my four years at university.", "tags": ["Blogger", "SEO", "AdSense"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#f57c00\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7.5h14v17H9z\"/><path d=\"M12.5 12h7M12.5 16h7M12.5 20h4\"/><\/g><\/svg>", "tile": null}};
+const WORK = {"ehub": {"title": "Ehub", "label": "Mobile app", "img": null, "url": null, "shots": [["assets/shots/ehub/1-onboarding.jpg", "Ehub app screenshot. Welcome screens"], ["assets/shots/ehub/2-home.jpg", "Ehub app screenshot. Home: the news feed"], ["assets/shots/ehub/3-community.jpg", "Ehub app screenshot. Community: students and their departments"], ["assets/shots/ehub/4-messages.jpg", "Ehub app screenshot. Messages: one-to-one chat"], ["assets/shots/ehub/5-library.jpg", "Ehub app screenshot. Library: books by cover"], ["assets/shots/ehub/6-book.jpg", "Ehub app screenshot. A book, ready to read or download for offline reading"]], "desc": "A library and community app for university students on Android, iOS and the web, published on Google Play and the App Store. Students download e-books and course PDFs to read offline, follow campus news, join discussion forums and message each other, while an admin panel lets the team upload books, post events and send push notifications.", "tags": ["React Native", "Expo", "Offline reading", "Push notifications"], "icon": "<img src=\"assets/logos/ehub.png\" alt=\"\" width=\"128\" height=\"128\">", "tile": "#1f6fe5"}, "traderfx": {"title": "TraderFX", "label": "Web app", "img": null, "url": null, "desc": "A crypto exchange where customers bought and sold Bitcoin, Ethereum and USDT for naira, built for TraderFX Limited. Every customer got their own Bitcoin, Ethereum and USDT wallets to receive, send and swap crypto alongside a naira wallet, with card payments verified before an order goes through.", "tags": ["Node.js", "React", "Crypto wallets", "Card payments"], "icon": "<img src=\"assets/logos/traderfx.png\" alt=\"\" width=\"128\" height=\"128\">", "tile": "#1c1c21"}, "washer": {"title": "Washer", "label": "Web app", "img": null, "url": null, "desc": "A laundry app connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery. Customers pay online and the money is held until they confirm the job is done, with dashboards for customers, providers and admins.", "tags": ["PHP", "React", "Online payments", "Escrow"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#2496ED\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.3\" stroke-linecap=\"round\"><rect x=\"7.5\" y=\"5.5\" width=\"17\" height=\"21\" rx=\"3\"/><circle cx=\"16\" cy=\"17\" r=\"5\"/><path d=\"M11 9.5h.01M14 9.5h4\"/><path d=\"M13 17.5c1 .9 2 .9 3 0s2-.9 3 0\"/></g></svg>", "tile": "#2496ED"}, "fupreblog": {"title": "Fupreblog", "label": "Blog", "img": "assets/shots/fupreblog.jpg", "url": "https://fupreblog.blogspot.com/", "desc": "A blog for students of the Federal University of Petroleum Resources, written by students: admissions guides, syllabuses, GPA guides and campus news. I founded and ran it through my four years at university.", "tags": ["Blogger", "SEO", "AdSense"], "icon": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#f57c00\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7.5h14v17H9z\"/><path d=\"M12.5 12h7M12.5 16h7M12.5 20h4\"/></g></svg>", "tile": null}};
 
 // Viewer: a larger look at one piece of work, with a live link.
 const dlg = document.getElementById('viewer');
@@ -344,9 +309,11 @@ document.querySelectorAll('.shot-open').forEach((btn) => btn.addEventListener('c
   const w = WORK[btn.dataset.key];
   opener = btn;
   const media = $('v-media');
-  media.className = 'v-media' + (w.img ? '' : ' tile');
-  media.style.cssText = w.img ? '' : `--tile:${w.tile};display:grid;place-items:center`;
-  media.innerHTML = w.img
+  media.className = 'v-media' + (w.shots ? ' phones' : w.img ? '' : ' tile');
+  media.style.cssText = (w.img || w.shots) ? '' : `--tile:${w.tile};display:grid;place-items:center`;
+  media.innerHTML = w.shots
+    ? w.shots.map(([src, alt]) => `<img src="${src}" alt="${alt}" width="750" height="1622">`).join('')
+    : w.img
     ? `<img src="${w.img}" alt="${w.title} screenshot" width="1280" height="800">`
     : `<span class="tile-icon">${w.icon}</span>`;
   $('v-icon').innerHTML = w.icon;
@@ -354,8 +321,10 @@ document.querySelectorAll('.shot-open').forEach((btn) => btn.addEventListener('c
   $('v-label').textContent = w.label;
   $('v-desc').textContent = w.desc;
   $('v-tags').innerHTML = w.tags.map((t) => `<li>${t}</li>`).join('');
-  $('v-link').href = w.url;
-  if (typeof dlg.showModal === 'function') dlg.showModal(); else window.open(w.url, '_blank', 'noopener');
+  $('v-link').style.display = w.url ? '' : 'none';
+  if (w.url) $('v-link').href = w.url;
+  media.scrollLeft = 0;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else if (w.url) window.open(w.url, '_blank', 'noopener');
 }));
 dlg.querySelector('.v-close').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
